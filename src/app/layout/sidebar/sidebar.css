@@ -1,0 +1,83 @@
+/* Background clair pour le logo */
+.glass-effect-light {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(30, 125, 50, 0.2) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.header-glass {
+  backdrop-filter: blur(25px) !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.glass-effect-strong {
+  backdrop-filter: blur(20px) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+/* Badge Admin réduit */
+.badge {
+  font-size: 0.7rem !important;
+  padding: 0.25em 0.6em !important;
+  font-weight: 600;
+}
+
+/* Animation du background gradient */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Overlay pour lisibilité */
+.sidebar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 81, 50, 0.4);
+  backdrop-filter: blur(1px);
+  z-index: 1;
+}
+
+/* Effet glassmorphisme */
+.glass-effect {
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.glass-effect-dark {
+  backdrop-filter: blur(15px);
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Styles pour la sidebar */
+.sidebar-item {
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* États actifs */
+.active-admin, .active-user {
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.8), rgba(30, 125, 50, 0.9)) !important;
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(30, 125, 50, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+}

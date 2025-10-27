@@ -1,0 +1,144 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <!-- En-tête de la page -->
+      <div class="d-flex align-items-center mb-4">
+        <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+          <i class="bi bi-person-badge-fill text-success fs-2"></i>
+        </div>
+        <div>
+          <h1 class="h2 fw-bold text-success mb-1">Mes Informations Personnelles</h1>
+          <p class="text-muted mb-0">Consultez et gérez vos informations de profil</p>
+        </div>
+      </div>
+
+      <!-- Carte principale des informations -->
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+          <h2 class="h4 fw-bold text-success mb-0">
+            <i class="bi bi-info-circle me-2"></i>Informations du Client
+          </h2>
+        </div>
+
+        <div class="card-body p-4">
+          <div class="row g-4">
+            <!-- Colonne 1 : Informations d'identité -->
+            <div class="col-lg-6">
+              <div class="bg-light rounded-3 p-4 h-100">
+                <h3 class="h5 fw-bold text-dark mb-3">
+                  <i class="bi bi-person-vcard text-success me-2"></i>Identité
+                </h3>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-credit-card text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">CIN :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.cin}}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-person text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Nom complet :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.name }}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-envelope text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Email :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.email}}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-telephone text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Téléphone :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.phoneNumber}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Colonne 2 : Informations complémentaires -->
+            <div class="col-lg-6">
+              <div class="bg-light rounded-3 p-4 h-100">
+                <h3 class="h5 fw-bold text-dark mb-3">
+                  <i class="bi bi-house text-success me-2"></i>Informations Complémentaires
+                </h3>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-briefcase text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Profession :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.profession }}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-geo-alt text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Adresse postale :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.postalAddress }}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-calendar-check text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Date d'inscription :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.registrationDate | date:'dd/MM/yyyy'}}</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-balloon text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Date de naissance :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-3 border">
+                    <span class="text-dark fs-5">{{customer?.birthDate | date:'dd/MM/yyyy' }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+      <!-- Badges d'information -->
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+              <i class="bi bi-check-circle me-1"></i>Profil vérifié
+            </span>
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+              <i class="bi bi-calendar me-1"></i>Membre depuis {{customer?.registrationDate | date:'yyyy'}}
+            </span>
+            <span class="badge bg-info bg-opacity-10 text-info px-3 py-2">
+              <i class="bi bi-shield-lock me-1"></i>Données sécurisées
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

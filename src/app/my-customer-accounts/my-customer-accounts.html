@@ -1,0 +1,220 @@
+<div class="container my-4">
+  <!-- En-tête de la page -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+        <i class="bi bi-wallet2 text-success fs-2"></i>
+      </div>
+      <div>
+        <h1 class="h2 fw-bold text-success mb-1">Mes Comptes Bancaires</h1>
+        <p class="text-muted mb-0">Consultez l'ensemble de vos comptes et leurs soldes</p>
+      </div>
+    </div>
+
+    <!-- Statistiques rapides -->
+    <div class="text-end">
+      <div class="d-flex gap-2">
+        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+          <i class="bi bi-cash-stack me-1"></i>
+          {{ (currentAccounts | async)?.length || 0 }} Courant(s)
+        </span>
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+          <i class="bi bi-piggy-bank me-1"></i>
+          {{ (savingAccounts | async)?.length || 0 }} Épargne(s)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comptes Courants -->
+  <div class="card border-0 shadow-lg rounded-4 mb-4">
+    <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-cash-stack text-success fs-4 me-3"></i>
+          <h2 class="h4 fw-bold text-success mb-0">Comptes Courants</h2>
+        </div>
+        <span class="badge bg-success text-white px-3 py-2">
+          {{ (currentAccounts | async)?.length || 0 }} compte(s)
+        </span>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-success">
+          <tr>
+            <th class="ps-4">RIB</th>
+            <th class="text-center">Client</th>
+            <th class="text-center">Solde</th>
+            <th class="text-center">Agence</th>
+            <th class="text-center">Statut</th>
+            <th class="text-center">Découvert</th>
+            <th class="text-center pe-4">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+            @if((currentAccounts | async)?.length) {
+              @for (acc of currentAccounts | async; track acc.id) {
+                <tr class="border-bottom">
+                  <td class="ps-4">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-credit-card text-success me-2"></i>
+                      <strong>{{ acc.rib }}</strong>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-light text-dark">
+                      <i class="bi bi-person me-1"></i>{{ acc.customerDTO.name }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="fw-bold fs-6 text-success">
+                      {{ acc.balance | number : '1.2-2' }} DH
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="text-muted">{{ acc.agency }}</span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success">
+                      {{ acc.status }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="fw-bold text-warning">
+                      {{ acc.overdraft | number : '1.2-2' }} DH
+                    </span>
+                  </td>
+                  <td class="text-center pe-4">
+                    <div class="d-flex justify-content-center gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-success btn-sm d-flex align-items-center"
+                        (click)="openAccountModal(acc)"
+                        data-bs-toggle="modal"
+                        data-bs-target="#accountDetailsModal"
+                        title="Voir les détails"
+                      >
+                        <i class="bi bi-eye me-1"></i>
+                      </button>
+
+                    </div>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="7" class="text-center py-5">
+                  <div class="text-muted">
+                    <i class="bi bi-cash-stack fs-1 mb-3"></i>
+                    <h5 class="mt-2">Aucun compte courant</h5>
+                    <p class="mb-0">Vous n'avez pas de compte courant pour le moment.</p>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comptes Épargne -->
+  <div class="card border-0 shadow-lg rounded-4">
+    <div class="card-header bg-primary bg-opacity-10 border-0 py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-piggy-bank text-primary fs-4 me-3"></i>
+          <h2 class="h4 fw-bold text-primary mb-0">Comptes Épargne</h2>
+        </div>
+        <span class="badge bg-primary text-white px-3 py-2">
+          {{ (savingAccounts | async)?.length || 0 }} compte(s)
+        </span>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-primary">
+          <tr>
+            <th class="ps-4">RIB</th>
+            <th class="text-center">Client</th>
+            <th class="text-center">Solde</th>
+            <th class="text-center">Agence</th>
+            <th class="text-center">Statut</th>
+            <th class="text-center">Taux d'intérêt</th>
+            <th class="text-center pe-4">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+            @if ((savingAccounts | async)?.length) {
+              @for (acc of savingAccounts | async; track acc.id) {
+                <tr class="border-bottom">
+                  <td class="ps-4">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-credit-card text-primary me-2"></i>
+                      <strong>{{ acc.rib }}</strong>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-light text-dark">
+                      <i class="bi bi-person me-1"></i>{{ acc.customerDTO.name }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="fw-bold fs-6 text-primary">
+                      {{ acc.balance | number : '1.2-2' }} DH
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="text-muted">{{ acc.agency }}</span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-primary bg-opacity-10 text-primary">
+                      {{ acc.status }}
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="fw-bold text-info">
+                      {{ acc.interestRate | number : '1.2-2' }}%
+                    </span>
+                  </td>
+                  <td class="text-center pe-4">
+                    <div class="d-flex justify-content-center gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-primary btn-sm d-flex align-items-center"
+                        (click)="openAccountModal(acc)"
+                        data-bs-toggle="modal"
+                        data-bs-target="#accountDetailsModal"
+                        title="Voir les détails"
+                      >
+                        <i class="bi bi-eye me-1"></i>
+                      </button>
+
+                    </div>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="7" class="text-center py-5">
+                  <div class="text-muted">
+                    <i class="bi bi-piggy-bank fs-1 mb-3"></i>
+                    <h5 class="mt-2">Aucun compte épargne</h5>
+                    <p class="mb-0">Vous n'avez pas de compte épargne pour le moment.</p>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-account-details [account]="selectedAccount" (viewOperations)="handleAccountsOperations($event)"></app-account-details>

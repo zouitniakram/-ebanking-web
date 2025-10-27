@@ -1,0 +1,5 @@
+.main-content {
+  background-color: gray; /* gris très clair */
+  min-height: 100vh; /* occupe tout l’espace vertical */
+  padding: 1rem; /* espace intérieur */
+}

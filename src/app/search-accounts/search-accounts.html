@@ -1,0 +1,231 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-12">
+
+      <!-- En-tête de la page -->
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center">
+          <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+            <i class="bi bi-search text-success fs-2"></i>
+          </div>
+          <div>
+            <h1 class="h2 fw-bold text-success mb-1">Recherche de Comptes</h1>
+            <p class="text-muted mb-0">Recherchez des comptes bancaires selon vos critères</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire de recherche -->
+      <div class="card border-0 shadow-lg rounded-4 mb-4">
+        <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-search text-success fs-4 me-3"></i>
+            <h2 class="h4 fw-bold text-success mb-0">Critères de Recherche</h2>
+          </div>
+        </div>
+
+        <div class="card-body p-4">
+          <form [formGroup]="searchAccountsFormGroup" (ngSubmit)="handleSearchAccounts()">
+
+            <!-- Première ligne de critères -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="rib" class="form-label fw-semibold">RIB</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-credit-card text-muted"></i>
+                  </span>
+                  <input id="rib" type="text" formControlName="rib" class="form-control" placeholder="AB123456">
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="customerName" class="form-label fw-semibold">Nom du client</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-person text-muted"></i>
+                  </span>
+                  <input id="customerName" type="text" formControlName="customerName" class="form-control" placeholder="Akram Zouitni">
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="agency" class="form-label fw-semibold">Agence</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-building text-muted"></i>
+                  </span>
+                  <input id="agency" type="text" formControlName="agency" class="form-control" placeholder="Casablanca">
+                </div>
+              </div>
+            </div>
+
+            <!-- Deuxième ligne de critères -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-3">
+                <label for="swift" class="form-label fw-semibold">SWIFT</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-bank text-muted"></i>
+                  </span>
+                  <input id="swift" type="text" formControlName="swift" class="form-control" placeholder="ABCD1234">
+                </div>
+              </div>
+
+              <div class="col-md-3">
+                <label for="status" class="form-label fw-semibold">Statut</label>
+                <select id="status" class="form-select" formControlName="status">
+                  <option value="">-- Tous les statuts --</option>
+                  <option value="CREATED">CREATED</option>
+                  <option value="SUSPENDED">SUSPENDED</option>
+                  <option value="CLOSED">CLOSED</option>
+                </select>
+              </div>
+
+              <div class="col-md-3">
+                <label for="createdDate" class="form-label fw-semibold">Date de création</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-calendar text-muted"></i>
+                  </span>
+                  <input id="createdDate" type="date" formControlName="createdDate" class="form-control">
+                </div>
+              </div>
+
+              <div class="col-md-3">
+                <label for="accountType" class="form-label fw-semibold">Type de compte</label>
+                <select id="accountType" class="form-select" formControlName="accountType">
+                  <option value="">-- Tous les types --</option>
+                  <option value="CURRENT">Compte Courant</option>
+                  <option value="SAVING">Compte Épargne</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ligne des boutons -->
+            <div class="row">
+              <div class="col-12">
+                <div class="d-flex justify-content-end gap-3 pt-2">
+                  <button
+                    type="submit"
+                    class="btn btn-success d-flex align-items-center px-4 py-2"
+                    [disabled]="loading"
+                  >
+                    @if (loading) {
+                      <div class="spinner-border spinner-border-sm me-2" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                      </div>
+                    } @else {
+                      <i class="bi bi-search me-2"></i>
+                    }
+                    Rechercher
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-outline-danger d-flex align-items-center px-4 py-2"
+                    (click)="handleReset()"
+                  >
+                    <i class="bi bi-arrow-clockwise me-2"></i>Réinitialiser
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Résultats de recherche -->
+      @if (accounts | async; as accountsList) {
+        @if (accountsList.length > 0) {
+          <div class="card border-0 shadow-lg rounded-4">
+            <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-cash-stack text-success fs-4 me-3"></i>
+                  <h2 class="h4 fw-bold text-success mb-0">Résultats de la Recherche</h2>
+                </div>
+                <span class="badge bg-success text-white px-3 py-2">
+                  {{ accountsList.length }} compte(s) trouvé(s)
+                </span>
+              </div>
+            </div>
+
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-success">
+                  <tr>
+                    <th class="ps-4">RIB</th>
+                    <th>Client</th>
+                    <th class="text-center">Solde</th>
+                    <th class="text-center">Agence</th>
+                    <th class="text-center">Type</th>
+                    <th class="text-center">Info Spécifique</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                    @for (acc of accountsList; track acc.id) {
+                      <tr class="border-bottom">
+                        <td class="ps-4">
+                          <div class="d-flex align-items-center">
+                            <i class="bi bi-credit-card text-success me-2"></i>
+                            <strong>{{ acc.rib }}</strong>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="fw-semibold">{{ acc.customerDTO.name }}</span>
+                        </td>
+                        <td class="text-center">
+                          <span class="fw-bold text-success">
+                            {{ acc.balance.toFixed(2) }} DH
+                          </span>
+                        </td>
+                        <td class="text-center">
+                          <span class="badge bg-light text-dark">{{ acc.agency }}</span>
+                        </td>
+                        <td class="text-center">
+                          <span class="badge"
+                                [ngClass]="{
+                                  'bg-primary': acc.type === 'SavingAccount',
+                                  'bg-success': acc.type === 'CurrentAccount'
+                                }">
+                            @if (acc.type === 'CurrentAccount') {
+                              Courant
+                            } @else if (acc.type === 'SavingAccount') {
+                              Épargne
+                            }
+                          </span>
+                        </td>
+                        <td class="text-center">
+                          @if (acc.type === 'CurrentAccount') {
+                            <span class="fw-bold text-warning">
+                              Découvert: {{ acc.overdraft?.toFixed(2) }} DH
+                            </span>
+                          } @else if (acc.type === 'SavingAccount') {
+                            <span class="fw-bold text-info">
+                              Intérêt: {{ acc.interestRate?.toFixed(2) }}%
+                            </span>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="text-center py-5">
+            <i class="bi bi-search text-muted fs-1 mb-3"></i>
+            <h4 class="text-muted">Aucun compte trouvé</h4>
+            <p class="text-muted">Aucun compte ne correspond à vos critères de recherche.</p>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Spinner popup -->
+<app-loading-modal [visible]="loading"></app-loading-modal>

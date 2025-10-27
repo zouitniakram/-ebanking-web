@@ -1,0 +1,172 @@
+<div
+  class="modal fade"
+  id="newOperationModal"
+  tabindex="-1"
+  aria-labelledby="newOperationModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+
+      <!-- Header -->
+      <div class="modal-header bg-success bg-opacity-10 border-0">
+        <div class="d-flex align-items-center">
+          <div class="bg-success rounded-circle p-2 me-3">
+            <i class="bi bi-plus-circle text-white fs-5"></i>
+          </div>
+          <div>
+            <h5 class="modal-title text-success fw-bold mb-0">Nouvelle Opération</h5>
+            <small class="text-muted">Compte #{{ accountId }}</small>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <form [formGroup]="operationFormGroup" method="post">
+
+          <!-- Type d'opération -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-success mb-3">
+              <i class="bi bi-gear me-2"></i>Type d'Opération
+            </h6>
+            <div class="row">
+              <div class="col-12">
+                <select id="type" class="form-select form-select-lg" formControlName="operationType">
+                  <option value="DEBIT">Débit</option>
+                  <option value="CREDIT">Crédit</option>
+                  <option value="TRANSFER">Virement</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Montant -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-success mb-3">
+              <i class="bi bi-cash-coin me-2"></i>Montant
+            </h6>
+            <div class="row">
+              <div class="col-12">
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text bg-light">DH</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="amount"
+                    id="amount"
+                    placeholder="Montant de l'opération"
+                    step="0.01"
+                  />
+                </div>
+                <small class="text-muted mt-1">Saisissez le montant de l'opération</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-success mb-3">
+              <i class="bi bi-chat-left-text me-2"></i>Description
+            </h6>
+            <div class="row">
+              <div class="col-12">
+                <textarea
+                  class="form-control form-control-lg"
+                  formControlName="description"
+                  id="description"
+                  placeholder="Description de l'opération"
+                  rows="3"
+                ></textarea>
+                <small class="text-muted mt-1">Décrivez le motif de l'opération</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compte destination (uniquement pour virement) -->
+          @if (operationFormGroup.value.operationType === 'TRANSFER') {
+            <div class="mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-arrow-right-circle me-2"></i>Compte Destination
+              </h6>
+              <div class="row">
+                <div class="col-12">
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-credit-card text-muted"></i>
+                    </span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      formControlName="accountDestination"
+                      id="accountDestination"
+                      placeholder="RIB ou ID du compte destinataire"
+                    />
+                  </div>
+                  <small class="text-muted mt-1">Saisissez le RIB ou l'identifiant du compte bénéficiaire</small>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Informations sur l'opération -->
+          <div class="bg-light rounded-3 p-3 mt-4">
+            <h6 class="fw-bold text-success mb-2">
+              <i class="bi bi-info-circle me-2"></i>Informations
+            </h6>
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Date: {{ today | date:'dd/MM/yyyy' }}</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Compte source: {{ accountId }}</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Statut: En attente</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Canal: Application web</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer border-0">
+        <button
+          type="button"
+          class="btn btn-outline-secondary d-flex align-items-center"
+          data-bs-dismiss="modal"
+        >
+          <i class="bi bi-x-circle me-2"></i>Annuler
+        </button>
+        <button
+          type="button"
+          class="btn btn-success d-flex align-items-center"
+          (click)="handleSave()"
+          [disabled]="!operationFormGroup.valid"
+        >
+          <i class="bi bi-check-circle me-2"></i>Exécuter l'Opération
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

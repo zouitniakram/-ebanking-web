@@ -1,0 +1,81 @@
+<div class="container my-4">
+  <!-- En-tête de la page -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+        <i class="bi bi-arrow-left-right text-success fs-2"></i>
+      </div>
+      <div>
+        <h1 class="h2 fw-bold text-success mb-1">Gestion des Opérations</h1>
+        <p class="text-muted mb-0">Consultez et gérez les opérations bancaires</p>
+      </div>
+    </div>
+
+    @if (accountId) {
+      <button
+        type="button"
+        class="btn btn-success d-flex align-items-center"
+        data-bs-toggle="modal"
+        data-bs-target="#newOperationModal"
+      >
+        <i class="bi bi-plus-circle me-2"></i>Nouvelle Opération
+      </button>
+    }
+  </div>
+
+  <!-- Carte de recherche de compte -->
+  <div class="card border-0 shadow-lg rounded-4 mb-4">
+    <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-search text-success fs-4 me-3"></i>
+        <h2 class="h4 fw-bold text-success mb-0">Rechercher un Compte</h2>
+      </div>
+    </div>
+
+    <div class="card-body p-4">
+      <form [formGroup]="accountFormGroup" (ngSubmit)="handleSearchAccount()">
+        <label for="accountId" class="form-label fw-semibold text-dark mb-3">Identifiant du Compte</label>
+        <div class="d-flex align-items-center gap-3">
+          <div class="input-group input-group-lg flex-grow-1">
+        <span class="input-group-text bg-light border-end-0">
+          <i class="bi bi-credit-card text-muted"></i>
+        </span>
+            <input
+              type="text"
+              id="accountId"
+              class="form-control border-start-0"
+              formControlName="accountId"
+              placeholder="Saisissez l'ID du compte"
+              [value]="accountId"
+            >
+          </div>
+          <button class="btn btn-success btn-lg d-flex align-items-center justify-content-center px-4 py-2" type="submit">
+            <i class="bi bi-search me-2"></i>Rechercher
+          </button>
+        </div>
+        <small class="text-muted mt-2">Entrez l'identifiant unique du compte pour afficher ses opérations</small>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section des opérations -->
+  @if (accountId) {
+    <div class="mt-4">
+      <div class="d-flex align-items-center mb-3">
+        <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+          <i class="bi bi-list-ul text-primary"></i>
+        </div>
+        <h3 class="h4 fw-bold text-primary mb-0">Opérations du Compte #{{ accountId }}</h3>
+      </div>
+      <app-table-operations [accountId]="accountId"></app-table-operations>
+    </div>
+  } @else {
+    <div class="text-center py-5">
+      <i class="bi bi-credit-card text-muted fs-1 mb-3"></i>
+      <h4 class="text-muted">Aucun compte sélectionné</h4>
+      <p class="text-muted">Veuillez rechercher un compte pour afficher ses opérations.</p>
+    </div>
+  }
+</div>
+
+<app-new-operation [accountId]="accountId"></app-new-operation>

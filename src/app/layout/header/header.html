@@ -1,0 +1,26 @@
+<header class="header-container position-relative rounded-3 shadow-lg border-0"
+        style="margin: 8px; background: linear-gradient(135deg, #0f5132 0%, #1e7d32 25%, #2ecc71 50%, #1e7d32 75%, #0f5132 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite;">
+
+  <div class="d-flex justify-content-between align-items-center px-4 py-3">
+
+    <!-- Section gauche : Informations utilisateur -->
+    <div class="d-flex flex-column text-white">
+      <span class="fs-6 text-white-50" style="opacity: 0.9;">Bonjour</span>
+      <span class="fs-4 fw-bold text-white" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">{{ name }}</span>
+      <small class="text-white-50" style="opacity: 0.8;">Heureux de vous revoir</small>
+    </div>
+
+    <!-- Section droite : Bouton déconnexion -->
+    <button class="btn btn-glass d-flex align-items-center px-3 py-2"
+            (click)="logout()"
+            style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); color: white; transition: all 0.3s ease;">
+      <i class="bi bi-box-arrow-right me-2"></i>
+      <span class="fw-medium">Se déconnecter</span>
+    </button>
+
+  </div>
+
+  <!-- Overlay pour meilleure lisibilité -->
+  <div class="header-overlay"></div>
+
+</header>

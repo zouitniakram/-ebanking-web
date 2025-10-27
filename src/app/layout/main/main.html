@@ -1,0 +1,24 @@
+<div class="d-flex" style="min-height: 100vh; background-color: #f1f3f5;">
+  <!-- Sidebar -->
+  <app-sidebar style="height: 100vh; position: sticky; top: 0;"></app-sidebar>
+
+  <!-- Contenu principal -->
+  <div class="flex-grow-1 d-flex flex-column">
+    <!-- Header -->
+    <div style="position: sticky; top: 0; z-index: 100; background-color: #f1f3f5;">
+      <app-header></app-header>
+    </div>
+
+    <!-- Pages -->
+    <div class="flex-grow-1 p-3" style="background-color: #f1f3f5;">
+      <router-outlet></router-outlet>
+    </div>
+    <!-- Footer -->
+    <div class="text-center mt-5 pt-4 border-top border-white border-opacity-25">
+
+      <p class="text-muted-50 small mt-2 opacity-70">
+        © 2025 eBank. Tous droits réservés. URV 11
+      </p>
+    </div>
+  </div>
+</div>

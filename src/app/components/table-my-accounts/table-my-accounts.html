@@ -1,0 +1,138 @@
+<div class="container my-4">
+  <div class="card border-0 shadow-lg rounded-4">
+
+    <!-- Header de la carte -->
+    <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+          <i class="bi bi-wallet2 text-success fs-4 me-3"></i>
+          <h2 class="h4 fw-bold text-success mb-0">Mes Comptes Bancaires</h2>
+        </div>
+        <span class="badge bg-success text-white px-3 py-2">
+          @if (allAccounts | async; as accounts) {
+            {{ accounts.length }} compte(s)
+          } @else {
+            0 compte(s)
+          }
+        </span>
+      </div>
+    </div>
+
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-success">
+          <tr>
+            <th class="ps-4 text-center">Sélection</th>
+            <th>RIB</th>
+            <th class="text-center">Solde</th>
+            <th class="text-center">Type</th>
+            <th class="text-center">Informations Spécifiques</th>
+          </tr>
+          </thead>
+          <tbody>
+            @if (allAccounts | async; as accounts) {
+              @if (accounts.length > 0) {
+                @for (acc of accounts; track acc.id) {
+                  <tr class="border-bottom"
+                      [class.bg-success]="selectedAccount?.id === acc.id"
+                      [class.bg-opacity-10]="selectedAccount?.id === acc.id">
+                    <td class="ps-4 text-center">
+                      <div class="form-check d-flex justify-content-center">
+                        <input
+                          class="form-check-input"
+                          type="radio"
+                          name="selectedAccount"
+                          [value]="acc"
+                          (change)="selectAccount(acc)"
+                          [checked]="selectedAccount?.id === acc.id"
+                          style="width: 1.2em; height: 1.2em;"
+                        >
+                      </div>
+                    </td>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-credit-card text-success me-2"></i>
+                        <strong>{{ acc.rib }}</strong>
+                      </div>
+                    </td>
+                    <td class="text-center">
+                      <span class="fw-bold text-success fs-6">
+                        {{ acc.balance.toFixed(2) }} DH
+                      </span>
+                    </td>
+                    <td class="text-center">
+                      <span class="badge"
+                            [ngClass]="{
+                              'bg-primary': acc.type === 'Saving',
+                              'bg-success': acc.type === 'Current'
+                            }">
+                        @if (acc.type === 'CURRENT') {
+                          <i class="bi bi-cash-stack me-1"></i>Courant
+                        } @else if (acc.type === 'SAVING') {
+                          <i class="bi bi-piggy-bank me-1"></i>Épargne
+                        } @else {
+                          {{ acc.type }}
+                        }
+                      </span>
+                    </td>
+                    <td class="text-center">
+                      @if (acc.type === 'Current') {
+                        <span class="fw-bold text-warning">
+                          <i class="bi bi-arrow-down-up me-1"></i>
+                          Découvert: {{ acc.overdraft?.toFixed(2) }} DH
+                        </span>
+                      } @else if (acc.type === 'Saving') {
+                        <span class="fw-bold text-info">
+                          <i class="bi bi-graph-up-arrow me-1"></i>
+                          Intérêt: {{ acc.interestRate?.toFixed(2) }}%
+                        </span>
+                      } @else {
+                        <span class="text-muted">N/A</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              } @else {
+                <tr>
+                  <td colspan="5" class="text-center py-5">
+                    <div class="text-muted">
+                      <i class="bi bi-wallet2 fs-1 mb-3"></i>
+                      <h5 class="mt-2">Aucun compte trouvé</h5>
+                      <p class="mb-0">Vous n'avez pas de compte bancaire.</p>
+                    </div>
+                  </td>
+                </tr>
+              }
+            } @else {
+              <tr>
+                <td colspan="5" class="text-center py-5">
+                  <div class="spinner-border text-success" role="status">
+                    <span class="visually-hidden">Chargement...</span>
+                  </div>
+                  <p class="text-muted mt-3">Chargement des comptes...</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section compte sélectionné -->
+    @if (selectedAccount) {
+      <div class="card-footer bg-success bg-opacity-5 border-0 py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-check-circle-fill text-success me-2"></i>
+            <span class="fw-semibold">Compte sélectionné :</span>
+            <span class="ms-2 fw-bold">{{ selectedAccount.rib }}</span>
+          </div>
+          <span class="badge bg-success">
+            {{ selectedAccount.balance.toFixed(2) }} DH
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

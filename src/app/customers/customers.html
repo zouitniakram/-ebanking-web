@@ -1,0 +1,202 @@
+<div class="container my-4">
+  <!-- En-tête de la page -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center">
+      <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+        <i class="bi bi-people-fill text-success fs-2"></i>
+      </div>
+      <div>
+        <h1 class="h2 fw-bold text-success mb-1">Gestion des Clients</h1>
+        <p class="text-muted mb-0">Recherchez et gérez l'ensemble de votre clientèle</p>
+      </div>
+    </div>
+
+    <!-- Statistiques -->
+    <div class="text-end">
+      <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+        <i class="bi bi-person me-1"></i>
+        @if (customers | async; as listCustomers) {
+          {{ listCustomers.length }} Client(s)
+        } @else {
+          0 Client(s)
+        }
+      </span>
+    </div>
+  </div>
+
+  @if (customers | async; as listCustomers) {
+    <div class="card border-0 shadow-lg rounded-4">
+
+      <!-- En-tête de la carte -->
+      <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-people text-success fs-4 me-3"></i>
+            <h2 class="h4 fw-bold text-success mb-0">Liste des Clients</h2>
+          </div>
+          <span class="badge bg-success text-white px-3 py-2">
+            {{ listCustomers.length }} client(s)
+          </span>
+        </div>
+      </div>
+
+      <div class="card-body p-4">
+        <!-- Formulaire de recherche -->
+        @if (searchFormGroup) {
+          <div class="mb-4">
+            <form [formGroup]="searchFormGroup" (ngSubmit)="handleSearchCustomers()">
+              <label for="name" class="form-label fw-semibold text-dark">Rechercher un client</label>
+              <div class="d-flex">
+                <div class="input-group input-group-lg flex-grow-1">
+          <span class="input-group-text bg-light border-end-0">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+                  <input
+                    type="text"
+                    id="name"
+                    formControlName="keyword"
+                    class="form-control border-start-0"
+                    placeholder="Nom"
+                  >
+                </div>
+                <button class="btn btn-success btn-lg ms-2 d-flex align-items-center justify-content-center" style="min-width: 140px;">
+                  <i class="bi bi-search me-2"></i>Rechercher
+                </button>
+              </div>
+            </form>
+          </div>
+        }
+        <!-- Table des clients -->
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-success">
+            <tr>
+              <th class="ps-4">CIN</th>
+              <th>Nom</th>
+              <th>Profession</th>
+              <th>Adresse</th>
+              <th>Date d'inscription</th>
+              <th class="text-center pe-4">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (c of listCustomers; track c.id) {
+                <!-- Ligne principale -->
+                <tr class="border-bottom">
+                  <td class="ps-4">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-credit-card text-muted me-2"></i>
+                      <strong>{{ c.cin }}</strong>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="fw-semibold text-dark">{{ c.name }}</div>
+                  </td>
+                  <td>
+                    @if (c.profession) {
+                      <span class="badge bg-light text-dark">
+                        {{ c.profession }}
+                      </span>
+                    }
+                  </td>
+                  <td>
+                    @if (c.postalAddress) {
+                      <small class="text-muted">{{ c.postalAddress }}</small>
+                    }
+                  </td>
+                  <td>
+                    <span class="text-muted">{{ c.registrationDate | date: 'dd/MM/yyyy' }}</span>
+                  </td>
+                  <td class="text-center pe-4">
+                    <div class="d-flex justify-content-center gap-2">
+                      <button
+                        class="btn btn-outline-success btn-sm d-flex align-items-center"
+                        type="button"
+                        (click)="openCustomerModal(c)"
+                        data-bs-toggle="collapse"
+                        [attr.data-bs-target]="'#collapse' + c.id"
+                        aria-expanded="false"
+                        [attr.aria-controls]="'collapse' + c.id"
+                        title="Voir les détails"
+                      >
+                        <i class="bi bi-chevron-down me-1"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Ligne dépliante avec actions -->
+                <tr>
+                  <td colspan="6" class="p-0 border-0">
+                    <div
+                      class="collapse bg-light"
+                      [id]="'collapse' + c.id"
+                      data-bs-parent="#accordionCustomers"
+                    >
+                      <div class="px-3 py-2 border-top d-flex justify-content-end gap-2">
+                        <button
+                          class="btn btn-success btn-sm d-flex align-items-center p-2"
+                          (click)="openCustomerModal(c)"
+                          data-bs-toggle="modal"
+                          data-bs-target="#customerDetailsModal"
+                          title="Voir le profil"
+                        >
+                          <i class="bi bi-eye"></i>
+                        </button>
+
+                        <button
+                          class="btn btn-info btn-sm d-flex align-items-center p-2"
+                          (click)="handleCustomerAccounts(c)"
+                          title="Voir les comptes"
+                        >
+                          <i class="bi bi-wallet2"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Message si aucun résultat -->
+        @if (listCustomers.length === 0) {
+          <div class="text-center py-5">
+            <i class="bi bi-people text-muted fs-1 mb-3"></i>
+            <h4 class="text-muted">Aucun client trouvé</h4>
+            <p class="text-muted">Aucun client ne correspond à votre recherche.</p>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    @if (errorMessage) {
+      <div class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>
+          <h5 class="alert-heading mb-1">Erreur de chargement</h5>
+          {{ errorMessage }}
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="text-muted mt-3">Chargement des clients...</p>
+      </div>
+    }
+  }
+</div>
+
+<!-- Composants modaux -->
+@if (selectedCustomer) {
+  <app-customer-details
+    [customer]="selectedCustomer"
+    (viewAccounts)="handleCustomerAccounts($event)"
+    (deleteCustomer)="handleDeleteCustomer($event)">
+  </app-customer-details>
+
+  <app-customer-editing [customer]="selectedCustomer"></app-customer-editing>
+}

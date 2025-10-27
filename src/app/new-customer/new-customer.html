@@ -1,0 +1,167 @@
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+
+      <!-- En-tête de la page -->
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center">
+          <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+            <i class="bi bi-person-plus-fill text-success fs-2"></i>
+          </div>
+          <div>
+            <h1 class="h2 fw-bold text-success mb-1">Nouveau Client</h1>
+            <p class="text-muted mb-0">Ajoutez un nouveau client à votre base de données</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carte du formulaire -->
+      <div class="card border-0 shadow-lg rounded-4">
+
+        <!-- Header de la carte -->
+        <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-person-plus text-success fs-4 me-3"></i>
+            <h2 class="h4 fw-bold text-success mb-0">Informations du Client</h2>
+          </div>
+        </div>
+
+        <div class="card-body p-4">
+          <form [formGroup]="newCustomerFormGroup" (ngSubmit)="handleSaveCustomer()">
+
+            <!-- Section Identité -->
+            <div class="mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-person-vcard me-2"></i>Identité
+              </h6>
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label for="cin" class="form-label fw-semibold">CIN</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-credit-card text-muted"></i>
+                    </span>
+                    <input id="cin" type="text" formControlName="cin" class="form-control" placeholder="AB123456">
+                  </div>
+                  @if (cin?.touched && cin?.errors?.['required']) {
+                    <small class="text-danger">Le CIN est obligatoire</small>
+                  }
+                </div>
+
+                <div class="col-md-5">
+                  <label for="name" class="form-label fw-semibold">Nom complet</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-person text-muted"></i>
+                    </span>
+                    <input id="name" type="text" formControlName="name" class="form-control" placeholder="Akram Zouitni">
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="birthDate" class="form-label fw-semibold">Date de naissance</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-calendar text-muted"></i>
+                    </span>
+                    <input id="birthDate" type="date" formControlName="birthDate" class="form-control">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Coordonnées -->
+            <div class="mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-geo-alt me-2"></i>Coordonnées
+              </h6>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="phone" class="form-label fw-semibold">Téléphone</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-telephone text-muted"></i>
+                    </span>
+                    <input id="phone" type="tel" formControlName="phoneNumber" class="form-control" placeholder="+212600000000">
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="email" class="form-label fw-semibold">Email</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-envelope text-muted"></i>
+                    </span>
+                    <input id="email" type="email" formControlName="email" class="form-control" placeholder="exemple@gmail.com">
+                  </div>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="profession" class="form-label fw-semibold">Profession</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-briefcase text-muted"></i>
+                    </span>
+                    <input id="profession" type="text" formControlName="profession" class="form-control" placeholder="Ingénieur">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section Adresse -->
+            <div class="mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-house me-2"></i>Adresse
+              </h6>
+              <div class="row">
+                <div class="col-12">
+                  <label for="address" class="form-label fw-semibold">Adresse postale</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light">
+                      <i class="bi bi-geo text-muted"></i>
+                    </span>
+                    <input id="address" type="text" formControlName="postalAddress" class="form-control" placeholder="25 Rue Hassan II, Casablanca">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="row mt-4">
+              <div class="col-12">
+                <div class="d-flex justify-content-end gap-3">
+                  <button
+                    class="btn btn-outline-danger d-flex align-items-center px-4"
+                    type="button"
+                    (click)="handleReset()"
+                  >
+                    <i class="bi bi-arrow-clockwise me-2"></i>Réinitialiser
+                  </button>
+
+                  <button
+                    class="btn btn-success d-flex align-items-center px-4"
+                    type="submit"
+                    [disabled]="!newCustomerFormGroup.valid || loading"
+                  >
+                    @if (loading) {
+                      <div class="spinner-border spinner-border-sm me-2" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                      </div>
+                    } @else {
+                      <i class="bi bi-check-circle me-2"></i>
+                    }
+                    Enregistrer
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spinner popup -->
+<app-loading-modal [visible]="loading"></app-loading-modal>

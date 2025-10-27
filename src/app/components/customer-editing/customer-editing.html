@@ -1,0 +1,143 @@
+@if (customer) {
+  <div
+    class="modal fade"
+    id="editCustomerModal"
+    tabindex="-1"
+    aria-labelledby="editCustomerModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+
+        <!-- Header -->
+        <div class="modal-header bg-primary bg-opacity-10 border-0">
+          <div class="d-flex align-items-center">
+            <div class="bg-primary rounded-circle p-2 me-3">
+              <i class="bi bi-pencil-square text-white fs-5"></i>
+            </div>
+            <div>
+              <h5 class="modal-title text-primary fw-bold mb-0">Modifier le Client</h5>
+              <small class="text-muted">ID: {{customer.id}} - Mise à jour des informations</small>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="modal-body p-4">
+          @if (editCustomerFormGroup) {
+            <form [formGroup]="editCustomerFormGroup" (ngSubmit)="submit()" method="post">
+
+              <!-- Section Informations Personnelles -->
+              <div class="mb-4">
+                <h6 class="fw-bold text-primary mb-3">
+                  <i class="bi bi-person me-2"></i>Informations Personnelles
+                </h6>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="name" class="form-label fw-semibold">Nom complet</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">
+                        <i class="bi bi-person text-muted"></i>
+                      </span>
+                      <input id="name" type="text" formControlName="name" class="form-control" placeholder="Nom du client">
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="email" class="form-label fw-semibold">Email</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">
+                        <i class="bi bi-envelope text-muted"></i>
+                      </span>
+                      <input id="email" type="email" formControlName="email" class="form-control" placeholder="email@exemple.com">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section Coordonnées -->
+              <div class="mb-4">
+                <h6 class="fw-bold text-primary mb-3">
+                  <i class="bi bi-geo-alt me-2"></i>Coordonnées
+                </h6>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="phoneNumber" class="form-label fw-semibold">Téléphone</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">
+                        <i class="bi bi-telephone text-muted"></i>
+                      </span>
+                      <input id="phoneNumber" type="text" formControlName="phoneNumber" class="form-control" placeholder="Numéro de téléphone">
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="postalAddress" class="form-label fw-semibold">Adresse postale</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">
+                        <i class="bi bi-house text-muted"></i>
+                      </span>
+                      <input id="postalAddress" type="text" formControlName="postalAddress" class="form-control" placeholder="Adresse complète">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section Informations Complémentaires -->
+              <div class="mb-4">
+                <h6 class="fw-bold text-primary mb-3">
+                  <i class="bi bi-info-circle me-2"></i>Informations Complémentaires
+                </h6>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="profession" class="form-label fw-semibold">Profession</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">
+                        <i class="bi bi-briefcase text-muted"></i>
+                      </span>
+                      <input id="profession" type="text" formControlName="profession" class="form-control" placeholder="Profession du client">
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="birthDate" class="form-label fw-semibold">Date de naissance</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">
+                        <i class="bi bi-calendar text-muted"></i>
+                      </span>
+                      <input id="birthDate" type="date" formControlName="birthDate" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </form>
+          }
+        </div>
+
+        <div class="modal-footer border-0">
+          <button
+            type="button"
+            class="btn btn-outline-secondary d-flex align-items-center"
+            data-bs-dismiss="modal"
+          >
+            <i class="bi bi-x-circle me-2"></i>Annuler
+          </button>
+          <button
+            type="submit"
+            class="btn btn-success d-flex align-items-center"
+            (click)="submit()"
+            data-bs-dismiss="modal"
+          >
+            <i class="bi bi-check-circle me-2"></i>Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

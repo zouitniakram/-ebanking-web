@@ -1,0 +1,241 @@
+<div
+  class="modal fade"
+  id="accountDetailsModal"
+  tabindex="-1"
+  aria-labelledby="accountDetailsModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+
+      <!-- Header -->
+      <div class="modal-header bg-success bg-opacity-10 border-0">
+        <div class="d-flex align-items-center">
+          <div class="bg-success rounded-circle p-2 me-3">
+            <i class="bi bi-wallet2 text-white fs-5"></i>
+          </div>
+          <div>
+            <h5 class="modal-title text-success fw-bold mb-0">Détails du Compte</h5>
+            <small class="text-muted">ID: {{ account.id }}</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+
+        <!-- Type du compte -->
+        <div class="text-center mb-4">
+          <span class="badge fs-6 px-3 py-2"
+                [ngClass]="{
+                  'bg-primary': account.type === 'SAVING',
+                  'bg-success': account.type === 'CURRENT'
+                }">
+            @if (account.type === 'CURRENT') {
+              <i class="bi bi-cash-stack me-1"></i>Compte Courant
+            } @else if (account.type === 'SAVING') {
+              <i class="bi bi-piggy-bank me-1"></i>Compte Épargne
+            }
+          </span>
+        </div>
+
+        <div class="row g-4">
+          <!-- Colonne 1 : Identifiants bancaires -->
+          <div class="col-md-6">
+            <div class="bg-light rounded-3 p-3 h-100">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-credit-card me-2"></i>Identifiants Bancaires
+              </h6>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-credit-card-2-front text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">RIB :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark fw-bold">{{ account.rib }}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-bank text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">IBAN :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{ account.iban }}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-building text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">SWIFT :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{ account.swift }}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-geo-alt text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Agence :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{ account.agency }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne 2 : Informations du compte -->
+          <div class="col-md-6">
+            <div class="bg-light rounded-3 p-3 h-100">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-info-circle me-2"></i>Informations du Compte
+              </h6>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-circle-fill text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Statut :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="badge"
+                        [ngClass]="{
+                          'bg-success': account.status === 'CREATED',
+                          'bg-warning text-dark': account.status === 'SUSPENDED',
+                          'bg-danger': account.status === 'CLOSED'
+                        }">
+                    {{ account.status }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-cash-coin text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Solde :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="fw-bold text-success fs-5">{{ account.balance.toFixed(2) }} DH</span>
+                </div>
+              </div>
+
+              @if (account.type === 'SAVING') {
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-1">
+                    <i class="bi bi-graph-up-arrow text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Taux d'intérêt :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-2 border">
+                    <span class="fw-bold text-info">{{ account.interestRate?.toFixed(2) }}%</span>
+                  </div>
+                </div>
+              }
+
+              @if (account.type === 'CURRENT') {
+                <div class="mb-3">
+                  <div class="d-flex align-items-center mb-1">
+                    <i class="bi bi-arrow-down-up text-muted me-2"></i>
+                    <span class="fw-semibold text-dark">Découvert autorisé :</span>
+                  </div>
+                  <div class="bg-white rounded-2 p-2 border">
+                    <span class="fw-bold text-warning">{{ account.overdraft?.toFixed(2) }} DH</span>
+                  </div>
+                </div>
+              }
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-calendar text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Date de création :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{ account.createdDate | date:'dd/MM/yyyy HH:mm' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (roles?.includes('ADMIN')) {
+          <!-- Informations du client -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <div class="bg-light rounded-3 p-3">
+                <h6 class="fw-bold text-success mb-3">
+                  <i class="bi bi-person me-2"></i>Informations du Client
+                </h6>
+
+                <!-- Première ligne -->
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="text-center p-2 bg-white rounded-2 border h-100">
+                      <div class="fw-semibold text-success">CIN</div>
+                      <div class="fw-bold text-dark fs-5">{{ account.customerDTO.cin }}</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="text-center p-2 bg-white rounded-2 border h-100">
+                      <div class="fw-semibold text-success">Nom complet</div>
+                      <div class="fw-bold text-dark fs-5">{{ account.customerDTO.name }}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Deuxième ligne -->
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="text-center p-2 bg-white rounded-2 border h-100">
+                      <div class="fw-semibold text-success">Téléphone</div>
+                      <div class="text-dark fs-5">{{ account.customerDTO.phoneNumber }}</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="text-center p-2 bg-white rounded-2 border h-100">
+                      <div class="fw-semibold text-success">Email</div>
+                      <div class="text-dark fs-5">{{ account.customerDTO.email }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons Suspendre et Modifier qui divisent l'écran -->
+          <div class="row mt-4">
+            <div class="col-md-6">
+              <button
+                class="btn btn-warning w-100 d-flex align-items-center justify-content-center py-2"
+              >
+                <i class="bi bi-pause-circle me-2"></i>Suspendre
+              </button>
+            </div>
+            <div class="col-md-6">
+              <button
+                class="btn btn-primary w-100 d-flex align-items-center justify-content-center py-2"
+              >
+                <i class="bi bi-pencil-square me-2"></i>Modifier
+              </button>
+            </div>
+          </div>
+        }
+
+
+
+      </div>
+
+      <div class="modal-footer border-0">
+        <button
+          type="button"
+          class="btn btn-outline-secondary d-flex align-items-center"
+          data-bs-dismiss="modal"
+        >
+          <i class="bi bi-x-circle me-2"></i>Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

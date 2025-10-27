@@ -1,0 +1,157 @@
+<div class="login-container d-flex align-items-center justify-content-center min-vh-100 w-100"
+     style="background: linear-gradient(135deg, #0f5132 0%, #1e7d32 25%, #2ecc71 50%, #1e7d32 75%, #0f5132 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; position: relative; overflow: hidden;">
+
+
+  <!-- Overlay pour meilleure lisibilité -->
+  <div class="background-overlay"></div>
+
+  <div class="card shadow-lg p-5 w-100 login-card" style="max-width: 550px; border-radius: 28px; border: none; position: relative; z-index: 10;">
+
+    <!-- Logo avec animation améliorée -->
+    <div class="text-center mb-4">
+      <div class="logo-container position-relative">
+        <div class="logo-background"></div>
+        <img
+          ngSrc="assets/logo.png"
+          width="512"
+          height="512"
+          alt="Logo Ebanking"
+          class="rounded-circle img-fluid logo-img"
+          style="max-width: 140px; height: auto; transition: all 0.4s ease; filter: drop-shadow(0 8px 20px rgba(30, 125, 50, 0.4));"
+        />
+        <div class="logo-glow"></div>
+      </div>
+    </div>
+
+    <!-- Titre avec meilleure hiérarchie -->
+    <div class="text-center mb-5">
+      <p class="text-white mb-2 fs-6 fw-light" style="letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">BIENVENUE SUR</p>
+      <h1 class="display-4 fw-bold text-white mb-3" style="text-shadow: 0 4px 8px rgba(0,0,0,0.2); font-family: 'PlayfairDisplay', sans-serif;">
+        eBank<span class="gradient-accent">.</span>
+      </h1>
+      <p class="text-light mt-3 fs-6 opacity-90" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+        Votre porte d'entrée vers la banque digitale de demain
+      </p>
+    </div>
+
+    <!-- Formulaire -->
+    <form [formGroup]="loginFormGroup" (ngSubmit)="handleLogin()" class="px-4">
+
+      <!-- Username avec icône -->
+      <div class="mb-4">
+        <label for="username" class="form-label fw-semibold mb-3 text-white">
+          <i class="bi bi-person-fill me-2"></i>Nom d'utilisateur
+        </label>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light border-end-0">
+            <i class="bi bi-person text-success"></i>
+          </span>
+          <input
+            type="text"
+            id="username"
+            class="form-control border-start-0 form-input-custom"
+            formControlName="username"
+            placeholder="Entrez votre nom d'utilisateur"
+            style="padding-left: 0; border-radius: 0 16px 16px 0;"
+            (keypress)="onKeyPress($event)"
+          />
+        </div>
+        @if (username?.invalid && username?.touched) {
+          <div class="text-warning small mt-2 animate-fade-in">
+            <i class="bi bi-exclamation-circle me-1"></i>Ce champ est obligatoire
+          </div>
+        }
+      </div>
+
+      <!-- Mot de passe avec icône -->
+      <div class="mb-4">
+        <label for="password" class="form-label fw-semibold mb-3 text-white">
+          <i class="bi bi-shield-lock-fill me-2"></i>Mot de passe
+        </label>
+        <div class="input-group input-group-lg">
+          <span class="input-group-text bg-light border-end-0">
+            <i class="bi bi-lock text-success"></i>
+          </span>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control border-start-0 form-input-custom"
+            id="password"
+            formControlName="password"
+            placeholder="Votre mot de passe"
+            style="padding-left: 0; border-radius: 0;"
+            (keypress)="onKeyPress($event)"
+          />
+          <button
+            class="btn btn-outline-secondary border-start-0 password-toggle"
+            type="button"
+            (click)="togglePassword()"
+            [style.background]="showPassword ? '#dc3545' : '#198754'"
+            style="border-radius: 0 16px 16px 0; transition: all 0.3s ease;"
+          >
+            <i class="bi text-white fs-6"
+               [ngClass]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'">
+            </i>
+          </button>
+        </div>
+        @if (password?.invalid && password?.touched) {
+          <div class="text-warning small mt-2 animate-fade-in">
+            <i class="bi bi-exclamation-circle me-1"></i>Ce champ est obligatoire
+          </div>
+        }
+      </div>
+
+      <!-- Remember me et mot de passe oublié -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+          <input
+            type="checkbox"
+            class="form-check-input custom-checkbox"
+            id="rememberMe"
+            formControlName="rememberMe"
+          >
+          <label class="form-check-label text-white small opacity-90" for="rememberMe">
+            Se souvenir de moi
+          </label>
+        </div>
+        <a href="#" class="text-decoration-none small text-white opacity-90 hover-glow">
+          Mot de passe oublié ?
+        </a>
+      </div>
+
+      <!-- Bouton de connexion -->
+      <button
+        type="submit"
+        class="btn w-100 btn-login-custom mt-3 position-relative overflow-hidden"
+        [disabled]="loginFormGroup.invalid || isLoading"
+        [class.btn-loading]="isLoading"
+      >
+        <span class="button-content">
+          <i class="bi bi-arrow-right-circle me-2"></i>
+          {{ isLoading ? 'Connexion en cours...' : 'Se connecter' }}
+        </span>
+        @if (isLoading) {
+          <div class="button-loader"></div>
+        }
+        <div class="btn-glow"></div>
+      </button>
+
+      <!-- Message d'erreur avec animation -->
+      @if (errorMessage) {
+        <div class="alert alert-warning alert-dismissible fade show mt-4 animate-slide-down" role="alert" style="border: none; border-radius: 16px; backdrop-filter: blur(10px); background: rgba(255, 193, 7, 0.15);">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ errorMessage }}
+        </div>
+      }
+
+    </form>
+
+    <!-- Footer -->
+    <div class="text-center mt-5 pt-4 border-top border-white border-opacity-25">
+
+      <p class="text-white-50 small mt-2 opacity-70">
+        © 2025 eBank. Tous droits réservés. URV 11
+      </p>
+    </div>
+
+  </div>
+</div>

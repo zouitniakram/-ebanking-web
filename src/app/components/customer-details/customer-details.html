@@ -1,0 +1,159 @@
+<div
+  class="modal fade"
+  id="customerDetailsModal"
+  tabindex="-1"
+  aria-labelledby="customerDetailsModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <!-- Header -->
+      <div class="modal-header bg-success bg-opacity-10 border-0">
+        <div class="d-flex align-items-center">
+          <div class="bg-success rounded-circle p-2 me-3">
+            <i class="bi bi-person-badge text-white fs-5"></i>
+          </div>
+          <div>
+            <h5 class="modal-title text-success fw-bold mb-0">Détails du Client</h5>
+            <small class="text-muted">Informations personnelles</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <!-- Informations client -->
+        <div class="row g-4">
+          <!-- Colonne 1 -->
+          <div class="col-md-6">
+            <div class="bg-light rounded-3 p-3 h-100">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-person-vcard me-2"></i>Identité
+              </h6>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-credit-card text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">CIN :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.cin}}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-person text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Nom complet :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.name}}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-envelope text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Email :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.email}}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-telephone text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Téléphone :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.phoneNumber}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne 2 -->
+          <div class="col-md-6">
+            <div class="bg-light rounded-3 p-3 h-100">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-house me-2"></i>Informations complémentaires
+              </h6>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-briefcase text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Profession :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.profession}}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-geo-alt text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Adresse postale :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.postalAddress}}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-calendar-check text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Date d'inscription :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.registrationDate | date:'dd/MM/yyyy'}}</span>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="bi bi-balloon text-muted me-2"></i>
+                  <span class="fw-semibold text-dark">Date de naissance :</span>
+                </div>
+                <div class="bg-white rounded-2 p-2 border">
+                  <span class="text-dark">{{customer.birthDate | date:'dd/MM/yyyy'}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Boutons Suspendre et Modifier qui divisent l'écran -->
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <button
+              class="btn btn-warning w-100 d-flex align-items-center justify-content-center py-2"
+            >
+              <i class="bi bi-pause-circle me-2"></i>Suspendre
+            </button>
+          </div>
+          <div class="col-md-6">
+            <button
+              class="btn btn-primary w-100 d-flex align-items-center justify-content-center py-2"
+              data-bs-toggle="modal"
+              data-bs-target="#editCustomerModal"
+            >
+              <i class="bi bi-pencil-square me-2"></i>Modifier
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer border-0">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          data-bs-dismiss="modal"
+        >
+          <i class="bi bi-x-circle me-1"></i>Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,130 @@
+<div class="container my-5">
+  @if (user | async; as u) {
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-6">
+        <div class="card border-0 shadow-lg rounded-4">
+
+          <!-- Header de la carte -->
+          <div class="card-header bg-success bg-opacity-10 border-0 py-4">
+            <div class="d-flex align-items-center">
+              <div class="bg-success rounded-circle p-3 me-3">
+                <i class="bi bi-person-circle text-white fs-2"></i>
+              </div>
+              <div>
+                <h1 class="h2 fw-bold text-success mb-1">Mon Profil Utilisateur</h1>
+                <p class="text-muted mb-0">Gérez vos informations personnelles</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body p-4">
+
+            <!-- Section Photo et Informations -->
+            <div class="row align-items-center mb-4">
+              <div class="col-md-4 text-center">
+                <div class="position-relative d-inline-block">
+                  <img
+                    [ngSrc]="'http://localhost:8081/' + u.profilePhoto"
+                    class="rounded-circle"
+                    width="120"
+                    height="120"
+                    priority
+                    alt="Photo de profil de {{ u.username }}"
+                    style="object-fit: cover; border: 4px solid #198754;"
+                  >
+                  <button
+                    class="btn btn-sm btn-success position-absolute bottom-0 end-0 rounded-circle"
+                    style="transform: translate(25%, 25%); width: 40px; height: 40px;"
+                    (click)="fileInput.click()"
+                    title="Modifier la photo"
+                  >
+                    <i class="bi bi-camera"></i>
+                  </button>
+                  <input type="file" #fileInput style="display: none" (change)="onFileSelected($event, u.id)" accept="image/*">
+                </div>
+              </div>
+
+              <div class="col-md-8">
+                <div class="bg-light rounded-3 p-3">
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-person text-success me-2"></i>
+                        <span class="fw-semibold">Nom d'utilisateur :</span>
+                        <span class="ms-2 fw-bold text-dark">{{ u.username }}</span>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-envelope text-success me-2"></i>
+                        <span class="fw-semibold">Email :</span>
+                        <span class="ms-2 text-dark">{{ u.email }}</span>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-person-badge text-success me-2"></i>
+                        <span class="fw-semibold">Nom complet :</span>
+                        <span class="ms-2 text-dark">{{ u.name || 'Non renseigné' }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rôles -->
+            <div class="bg-light rounded-3 p-3 mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-shield-check me-2"></i>Rôles attribués
+              </h6>
+              <div class="d-flex justify-content-center flex-wrap gap-2">
+                @for (role of u.appRoles; track role.roleName) {
+                  <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                    <i class="bi bi-person-badge me-1"></i>{{ role.roleName }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="border-top pt-4">
+              <div class="row g-3">
+                <div class="col-12">
+                  <button
+                    class="btn btn-warning d-flex align-items-center justify-content-center w-100 py-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#changePasswordModal"
+                  >
+                    <i class="bi bi-key-fill me-2"></i> Modifier mot de passe
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <app-change-password-modal [userId]="u.id"></app-change-password-modal>
+
+  } @else {
+    @if (errorMessage) {
+      <div class="alert alert-danger d-flex align-items-center mx-auto" style="max-width: 600px;" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>
+          <h5 class="alert-heading mb-1">Erreur de chargement</h5>
+          {{ errorMessage }}
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="text-muted mt-3">Chargement du profil...</p>
+      </div>
+    }
+  }
+</div>

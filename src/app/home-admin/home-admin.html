@@ -1,0 +1,150 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-12">
+      <!-- En-tête de bienvenue -->
+      <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-success mb-3">Bienvenue, {{ username }} !</h1>
+        <p class="lead text-muted">Vous êtes connecté en tant qu'administrateur eBanking</p>
+        <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+          <i class="bi bi-shield-check me-2"></i>Accès Administrateur
+        </span>
+      </div>
+
+      <!-- Carte principale -->
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-5">
+
+          <!-- Section tableau de bord admin -->
+          <div class="mb-5">
+            <h2 class="h3 fw-bold text-dark mb-4">Tableau de bord Administrateur</h2>
+            <p class="text-muted mb-4">Gérez l'ensemble de la plateforme eBanking depuis cet espace dédié</p>
+
+            <div class="row g-4">
+              <!-- Gestion des clients -->
+              <div class="col-md-6 col-lg-4">
+                <button class="btn btn-outline-primary btn-lg h-100 w-100 p-4 rounded-3 d-flex flex-column align-items-center" routerLink="/customers">
+                  <i class="bi bi-people fs-1 mb-3"></i>
+                  <span class="fw-semibold">Gérer les clients</span>
+                  <small class="text-muted mt-1">Consultation et gestion de la clientèle</small>
+                </button>
+              </div>
+
+              <!-- Gestion des comptes -->
+              <div class="col-md-6 col-lg-4">
+                <button class="btn btn-outline-success btn-lg h-100 w-100 p-4 rounded-3 d-flex flex-column align-items-center" routerLink="/accounts">
+                  <i class="bi bi-wallet2 fs-1 mb-3 "></i>
+                  <span class="fw-semibold">Gérer les comptes</span>
+                  <small class="text-muted mt-1">Supervision des comptes bancaires</small>
+                </button>
+              </div>
+
+              <!-- Ajouter un client -->
+              <div class="col-md-6 col-lg-4">
+                <button class="btn btn-outline-info btn-lg h-100 w-100 p-4 rounded-3 d-flex flex-column align-items-center" routerLink="/new-customer">
+                  <i class="bi bi-person-plus fs-1 mb-3"></i>
+                  <span class="fw-semibold">Ajouter un client</span>
+                  <small class="text-muted mt-1">Création de nouveaux clients</small>
+                </button>
+              </div>
+
+              <!-- Ajouter un compte -->
+              <div class="col-md-6 col-lg-4">
+                <button class="btn btn-outline-warning btn-lg h-100 w-100 p-4 rounded-3 d-flex flex-column align-items-center" routerLink="/add-accounts">
+                  <i class="bi bi-plus-square fs-1 mb-3 "></i>
+                  <span class="fw-semibold">Ajouter un compte</span>
+                  <small class="text-muted mt-1">Ouverture de nouveaux comptes</small>
+                </button>
+              </div>
+
+              <!-- Rechercher des comptes -->
+              <div class="col-md-6 col-lg-4">
+                <button class="btn btn-outline-danger btn-lg h-100 w-100 p-4 rounded-3 d-flex flex-column align-items-center" routerLink="/search-accounts">
+                  <i class="bi bi-search fs-1 mb-3 "></i>
+                  <span class="fw-semibold">Rechercher comptes</span>
+                  <small class="text-muted mt-1">Recherche avancée de comptes</small>
+                </button>
+              </div>
+
+              <!-- Opérations -->
+              <div class="col-md-6 col-lg-4">
+              <button class="btn btn-outline-dark btn-lg h-100 w-100 p-4 rounded-3 d-flex flex-column align-items-center" routerLink="/operations">
+                <i class="bi bi-arrow-left-right fs-1 mb-3"></i>
+                <span class="fw-semibold">Opérations</span>
+                <small class="mt-1">Gestion des transactions</small>
+              </button>
+            </div>
+            </div>
+          </div>
+
+          <!-- Séparateur -->
+          <hr class="my-5">
+
+          <!-- Section statistiques et informations -->
+          <div class="row">
+            <div class="col-lg-8">
+              <h3 class="h4 fw-bold text-dark mb-4">📊 Administration eBanking</h3>
+              <p class="text-dark mb-4">
+                En tant qu'administrateur, vous avez un accès complet à la plateforme eBanking.
+                Gérez les clients, supervisez les comptes, effectuez des opérations et assurez
+                le bon fonctionnement de l'application bancaire.
+              </p>
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="d-flex align-items-start">
+                    <i class="bi bi-shield-check text-success me-2 mt-1"></i>
+                    <div>
+                      <strong>Sécurité renforcée</strong>
+                      <p class="text-muted mb-0 small">Gestion des accès et permissions administrateur</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex align-items-start">
+                    <i class="bi bi-graph-up text-success me-2 mt-1"></i>
+                    <div>
+                      <strong>Supervision complète</strong>
+                      <p class="text-muted mb-0 small">Monitoring de l'ensemble de la plateforme</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex align-items-start">
+                    <i class="bi bi-people text-success me-2 mt-1"></i>
+                    <div>
+                      <strong>Gestion des clients</strong>
+                      <p class="text-muted mb-0 small">Administration complète de la clientèle</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex align-items-start">
+                    <i class="bi bi-wallet2 text-success me-2 mt-1"></i>
+                    <div>
+                      <strong>Contrôle des comptes</strong>
+                      <p class="text-muted mb-0 small">Supervision des opérations bancaires</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 text-center">
+              <div class="bg-success bg-opacity-10 rounded-3 p-4 h-100">
+                <i class="bi bi-gear-fill text-success mb-3" style="font-size: 4rem;"></i>
+                <h4 class="h5 fw-bold text-dark">Zone Admin</h4>
+                <p class="text-muted small">
+                  Accès privilégié aux fonctionnalités d'administration et de supervision
+                </p>
+                <div class="badge bg-success text-white px-3 py-2">
+                  <i class="bi bi-star-fill me-1"></i>Administrateur
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

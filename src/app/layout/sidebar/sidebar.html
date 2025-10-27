@@ -1,0 +1,243 @@
+<div class="d-flex flex-column flex-shrink-0 sidebar-container"
+     style="width: 320px; height: 100vh; background: linear-gradient(135deg, #0f5132 0%, #1e7d32 25%, #2ecc71 50%, #1e7d32 75%, #0f5132 100%); background-size: 400% 400%; animation: gradientShift 15s ease infinite; position: relative; overflow: hidden; box-shadow: 3px 0 20px rgba(0, 0, 0, 0.3);">
+
+  <!-- Overlay pour lisibilité -->
+  <div class="sidebar-overlay"></div>
+
+  <!-- Header fixe -->
+  <div class="p-4 flex-shrink-0" style="flex: 0 0 auto; position: relative; z-index: 10;">
+    <!-- Logo / Brand avec glass renforcé -->
+    <div class="text-center">
+      <div class="header-glass rounded-4 p-3 mb-3">
+        <a href="/" class="d-flex align-items-center justify-content-center text-decoration-none text-white">
+          <img
+            ngSrc="assets/logo.png"
+            width="512"
+            height="512"
+            alt="Logo Ebanking"
+            class="rounded-circle img-fluid me-3"
+            style="max-width: 60px; height: auto; border: 2px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(10px);"
+          />
+          <div class="text-start">
+            <div class="fw-bold font-playfair" style="font-size: 2rem; line-height: 1; text-shadow: 0 2px 6px rgba(0,0,0,0.3);">eBank</div>
+            <div class="text-white-50 small" style="margin-top: -2px; opacity: 0.9;">Secure Banking</div>
+          </div>
+        </a>
+      </div>
+      <div class="badge glass-effect-strong text-white px-3 py-2 rounded-pill">
+        <i class="bi bi-shield-check me-1"></i>
+        Session sécurisée
+      </div>
+    </div>
+    <hr class="my-3" style="border-color: rgba(255, 255, 255, 0.3);">
+  </div>
+
+  <!-- Section scrollable -->
+  <div class="flex-grow-1 overflow-auto p-4 pt-0" style="position: relative; z-index: 10;">
+    <ul class="nav nav-pills flex-column mb-auto gap-2">
+
+      @if (roles?.includes('ADMIN')) {
+        <!-- SECTION ADMIN -->
+        <li class="nav-item">
+          <div class="d-flex align-items-center px-2 mb-2 mt-3">
+            <div class="glass-effect rounded-3 p-2 me-3">
+              <i class="bi bi-gear-fill text-white fs-5"></i>
+            </div>
+            <small class="text-uppercase fw-bold" style="color: rgba(255, 255, 255, 0.9); font-size: 0.85rem; letter-spacing: 1.5px; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">ADMINISTRATION</small>
+          </div>
+        </li>
+
+        <!-- HOME ADMIN -->
+        <li class="nav-item">
+          <a routerLink="/a-home"
+             routerLinkActive="active-admin"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="nav-link d-flex align-items-center text-white rounded-3 py-3 px-3 transition-all sidebar-item glass-effect">
+            <div class="icon-container me-3">
+              <i class="bi bi-house-door fs-5"></i>
+            </div>
+            <span class="fw-medium">Tableau de bord</span>
+            <span class="badge bg-warning text-dark ms-auto" style="font-size: 0.7rem; padding: 0.25em 0.6em;">Admin</span>
+          </a>
+        </li>
+
+        <!-- CUSTOMERS -->
+        <li class="nav-item">
+          <button class="btn btn-toggle d-flex justify-content-between align-items-center rounded-3 w-100 text-white py-3 px-3 border-0 transition-all sidebar-item glass-effect"
+                  (click)="dashboardOpen = !dashboardOpen"
+                  [ngClass]="{'active-submenu': dashboardOpen}">
+            <span class="d-flex align-items-center">
+              <div class="icon-container me-3">
+                <i class="bi bi-people fs-5"></i>
+              </div>
+              <span class="fw-medium">Gestion Clients</span>
+            </span>
+            <i class="bi transition-all fs-6"
+               [ngClass]="dashboardOpen ? 'bi-chevron-up text-white' : 'bi-chevron-down text-white-50'"></i>
+          </button>
+
+          @if (dashboardOpen) {
+            <div class="ps-4 mt-1">
+              <div class="glass-effect-dark rounded-3 p-2 border border-white border-opacity-10">
+                <a routerLink="/customers"
+                   routerLinkActive="active-subitem"
+                   class="nav-link d-flex align-items-center text-white rounded-2 py-2 px-3 mb-1 transition-all submenu-item">
+                  <i class="bi bi-search me-2 text-success"></i>
+                  Rechercher Client
+                </a>
+                <a routerLink="/new-customer"
+                   routerLinkActive="active-subitem"
+                   class="nav-link d-flex align-items-center text-white rounded-2 py-2 px-3 transition-all submenu-item">
+                  <i class="bi bi-person-plus me-2 text-success"></i>
+                  Nouveau Client
+                </a>
+              </div>
+            </div>
+          }
+        </li>
+
+        <!-- ACCOUNTS -->
+        <li class="nav-item">
+          <button class="btn btn-toggle d-flex justify-content-between align-items-center rounded-3 w-100 text-white py-3 px-3 border-0 transition-all sidebar-item glass-effect"
+                  (click)="accountsOpen = !accountsOpen"
+                  [ngClass]="{'active-submenu': accountsOpen}">
+            <span class="d-flex align-items-center">
+              <div class="icon-container me-3">
+                <i class="bi bi-wallet2 fs-5"></i>
+              </div>
+              <span class="fw-medium">Gestion Comptes</span>
+            </span>
+            <i class="bi transition-all fs-6"
+               [ngClass]="accountsOpen ? 'bi-chevron-up text-white' : 'bi-chevron-down text-white-50'"></i>
+          </button>
+
+          @if (accountsOpen){
+            <div class="ps-4 mt-1">
+              <div class="glass-effect-dark rounded-3 p-2 border border-white border-opacity-10">
+                <a routerLink="/search-accounts"
+                   routerLinkActive="active-subitem"
+                   class="nav-link d-flex align-items-center text-white rounded-2 py-2 px-3 mb-1 transition-all submenu-item">
+                  <i class="bi bi-search me-2 text-success"></i>
+                  Rechercher Compte
+                </a>
+                <a routerLink="/add-accounts"
+                   routerLinkActive="active-subitem"
+                   class="nav-link d-flex align-items-center text-white rounded-2 py-2 px-3 transition-all submenu-item">
+                  <i class="bi bi-plus-circle me-2 text-success"></i>
+                  Nouveau Compte
+                </a>
+              </div>
+            </div>
+          }
+        </li>
+
+        <!-- OPERATIONS -->
+        <li class="nav-item">
+          <a routerLink="/accounts"
+             routerLinkActive="active-admin"
+             class="nav-link d-flex align-items-center text-white rounded-3 py-3 px-3 transition-all sidebar-item glass-effect">
+            <div class="icon-container me-3">
+              <i class="bi bi-arrow-left-right fs-5"></i>
+            </div>
+            <span class="fw-medium">Opérations</span>
+          </a>
+        </li>
+
+        <!-- Séparateur -->
+        <li class="nav-item my-4">
+          <hr style="border-color: rgba(255, 255, 255, 0.2);">
+        </li>
+      }
+
+      <!-- SECTION UTILISATEUR -->
+      @if (roles?.includes('USER') && !roles?.includes('ADMIN')) {
+        <li class="nav-item">
+          <div class="d-flex align-items-center px-2 mb-2 mt-3">
+            <div class="glass-effect rounded-3 p-2 me-3">
+              <i class="bi bi-person-circle text-white fs-5"></i>
+            </div>
+            <small class="text-uppercase fw-bold" style="color: rgba(255, 255, 255, 0.9); font-size: 0.85rem; letter-spacing: 1.5px; text-shadow: 0 1px 2px rgba(0,0,0,0.2);">MON PROFIL</small>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/c-home"
+             routerLinkActive="active-user"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="nav-link d-flex align-items-center text-white rounded-3 py-3 px-3 transition-all sidebar-item glass-effect">
+            <div class="icon-container me-3">
+              <i class="bi bi-house-door fs-5"></i>
+            </div>
+            <span class="fw-medium">Tableau de bord</span>
+          </a>
+        </li>
+
+        <!-- MY CUSTOMER INFO -->
+        <li class="nav-item">
+          <a routerLink="/me"
+             routerLinkActive="active-user"
+             class="nav-link d-flex align-items-center text-white rounded-3 py-3 px-3 transition-all sidebar-item glass-effect">
+            <div class="icon-container me-3">
+              <i class="bi bi-person-badge fs-5"></i>
+            </div>
+            <span class="fw-medium">Mon Profil</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/my-accounts"
+             routerLinkActive="active-user"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="nav-link d-flex align-items-center text-white rounded-3 py-3 px-3 transition-all sidebar-item glass-effect">
+            <div class="icon-container me-3">
+              <i class="bi bi-wallet2 fs-5"></i>
+            </div>
+            <span class="fw-medium">Mes Comptes</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/my-operations"
+             routerLinkActive="active-user"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="nav-link d-flex align-items-center text-white rounded-3 py-3 px-3 transition-all sidebar-item glass-effect">
+            <div class="icon-container me-3">
+              <i class="bi bi-clock-history fs-5"></i>
+            </div>
+            <span class="fw-medium">Mes Transactions</span>
+          </a>
+        </li>
+      }
+
+    </ul>
+  </div>
+
+  <!-- Footer fixe -->
+  <div class="p-4 flex-shrink-0" style="position: relative; z-index: 10;">
+    <!-- Footer utilisateur avec lien vers profile -->
+    <div class="glass-effect rounded-3 p-3 border border-white border-opacity-20">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <div class="position-relative me-3">
+            <div class="glass-effect rounded-circle p-2">
+              <i class="bi bi-person-circle fs-4 text-white"></i>
+            </div>
+          </div>
+          <div>
+            <div class="fw-bold text-white fs-6">{{ name }}</div>
+            <div class="text-white-50 small" style="opacity: 0.8;">
+              <i class="bi bi-person me-1"></i>
+              {{ username }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Icone profile à droite -->
+        <a routerLink="/profile" class="btn btn-outline-light btn-sm rounded-circle p-2 transition-all hover-lift" title="Modifier le profil">
+          <i class="bi bi-pencil-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>

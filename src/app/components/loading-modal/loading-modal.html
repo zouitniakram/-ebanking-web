@@ -1,0 +1,61 @@
+@if (visible) {
+  <!-- Overlay avec animation -->
+  <div class="loading-backdrop" [class.fade-in]="visible"></div>
+
+  <!-- Modal centré avec animations -->
+  <div class="loading-modal" [class.slide-in]="visible" [class.success-animation]="success">
+
+    @if (!success) {
+      <!-- État Loading -->
+      <div class="loading-content">
+        <!-- Logo personnalisé avec animation -->
+        <div class="logo-container mb-4">
+          <div class="bank-logo">
+            <i class="bi bi-bank"></i>
+          </div>
+          <div class="pulse-ring"></div>
+        </div>
+
+        <!-- Spinner moderne -->
+        <div class="modern-spinner">
+          <div class="spinner-track"></div>
+          <div class="spinner-fill"></div>
+        </div>
+
+        <!-- Message -->
+        <p class="loading-message mt-4">{{ message || 'Traitement en cours...' }}</p>
+
+        <!-- Barre de progression subtile -->
+        <div class="progress-indicator">
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+    }
+
+    @else {
+      <!-- État Success -->
+      <div class="success-content">
+        <!-- Animation de succès -->
+        <div class="success-checkmark">
+          <div class="check-icon">
+            <span class="icon-line line-tip"></span>
+            <span class="icon-line line-long"></span>
+            <div class="icon-circle"></div>
+            <div class="icon-fix"></div>
+          </div>
+        </div>
+
+        <!-- Message de succès -->
+        <p class="success-message mt-4">{{ message || 'Opération réussie !' }}</p>
+
+        <!-- Confetti visuel -->
+        <div class="success-particles">
+          @for (particle of [1,2,3,4,5,6]; track $index) {
+            <div class="particle" [style.animation-delay]="($index * 0.3) + 's'"></div>
+          }
+        </div>
+      </div>
+    }
+
+  </div>
+}

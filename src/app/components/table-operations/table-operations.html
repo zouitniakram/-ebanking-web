@@ -1,0 +1,234 @@
+<div class="container my-4">
+  @if (detailsObservable | async; as details) {
+    <div class="card border-0 shadow-lg rounded-4">
+
+      <!-- Header de la carte -->
+      <div class="card-header bg-success bg-opacity-10 border-0 py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-arrow-left-right text-success fs-4 me-3"></i>
+            <h2 class="h4 fw-bold text-success mb-0">Historique des Opérations</h2>
+          </div>
+          <span class="badge bg-success text-white px-3 py-2">
+            {{ details.accountOperationDTOS.length || 0 }} opération(s)
+          </span>
+        </div>
+      </div>
+
+      <div class="card-body p-4">
+
+        <!-- Informations du compte -->
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="bg-light rounded-3 p-3">
+              <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-credit-card text-success me-2"></i>
+                <span class="fw-semibold">RIB:</span>
+                <span class="ms-2 fw-bold text-dark">{{ details.rib }}</span>
+              </div>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-cash-coin text-success me-2"></i>
+                <span class="fw-semibold">Solde actuel:</span>
+                <span class="ms-2 fw-bold text-success">{{ details.balance.toFixed(2) }} DH</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="bg-light rounded-3 p-3">
+              <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-hash text-success me-2"></i>
+                <span class="fw-semibold">ID Compte:</span>
+                <span class="ms-2 fw-bold text-dark">{{ details.accountId }}</span>
+              </div>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-file-text text-success me-2"></i>
+                <span class="fw-semibold">Total pages:</span>
+                <span class="ms-2 fw-bold text-dark">{{ details.totalPages }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table des opérations -->
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-success">
+            <tr>
+              <th class="ps-4">Date</th>
+              <th class="text-center">Montant</th>
+              <th class="text-center">Canal</th>
+              <th class="text-center">Type</th>
+              <th class="text-center pe-4">Détails</th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (op of details.accountOperationDTOS; track op.id) {
+                <!-- Ligne principale -->
+                <tr class="border-bottom">
+                  <td class="ps-4">
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-calendar text-muted me-2"></i>
+                      <span>{{ op.operationDate | date: 'dd/MM/yyyy' }}</span>
+                    </div>
+                  </td>
+                  <td class="text-center">
+                    <span class="fw-bold"
+                          [ngClass]="{
+                            'text-success': op.type === 'CREDIT',
+                            'text-danger': op.type === 'DEBIT'
+                          }">
+                      {{ op.amount.toFixed(2) }} DH
+                    </span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge bg-light text-dark">{{ op.channel }}</span>
+                  </td>
+                  <td class="text-center">
+                    <span class="badge"
+                          [ngClass]="{
+                            'bg-success': op.type === 'CREDIT',
+                            'bg-danger': op.type === 'DEBIT'
+                          }">
+                      {{ op.type }}
+                    </span>
+                  </td>
+                  <td class="text-center pe-4">
+                    <button
+                      class="btn btn-outline-success btn-sm d-flex align-items-center"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      [attr.data-bs-target]="'#collapse' + op.id"
+                      aria-expanded="false"
+                      [attr.aria-controls]="'collapse' + op.id"
+                    >
+                      <i class="bi bi-chevron-down me-1"></i>Détails
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Ligne détaillée (collapse) -->
+                <tr>
+                  <td colspan="5" class="p-0 border-0">
+                    <div
+                      class="collapse bg-light"
+                      [id]="'collapse' + op.id"
+                      data-bs-parent="#accordionTable"
+                    >
+                      <div class="px-4 py-3 border-top">
+                        <div class="d-flex align-items-start">
+                          <i class="bi bi-chat-left-text text-success mt-1 me-2"></i>
+                          <div>
+                            <strong class="text-dark">Description :</strong>
+                            <p class="mb-0 text-muted">
+                              {{ op.description || 'Aucune description disponible' }}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        @if (details.totalPages > 1) {
+          <div class="d-flex justify-content-center mt-4">
+            <nav>
+              <ul class="pagination">
+
+                <!-- Bouton Précédent -->
+                @if (currentPage > 0) {
+                  <li class="page-item">
+                    <a class="page-link text-success" (click)="gotoPage(currentPage - 1)">
+                      <i class="bi bi-chevron-left"></i> Précédent
+                    </a>
+                  </li>
+                } @else {
+                  <li class="page-item disabled">
+            <span class="page-link text-muted">
+              <i class="bi bi-chevron-left"></i> Précédent
+            </span>
+                  </li>
+                }
+
+                <!-- Premières pages -->
+                @if (currentPage > 2) {
+                  <li class="page-item">
+                    <a class="page-link text-success" (click)="gotoPage(0)">1</a>
+                  </li>
+                  @if (currentPage > 3) {
+                    <li class="page-item disabled">
+                      <span class="page-link">...</span>
+                    </li>
+                  }
+                }
+
+                <!-- Pages autour de la page actuelle -->
+                @for (page of getVisiblePages(details.totalPages, currentPage); track page) {
+                  <li class="page-item">
+                    <a class="page-link"
+                       [ngClass]="{'bg-success text-white': page === currentPage, 'text-success': page !== currentPage}"
+                       (click)="gotoPage(page)">
+                      {{ page + 1 }}
+                    </a>
+                  </li>
+                }
+
+                <!-- Dernières pages -->
+                @if (currentPage < details.totalPages - 3) {
+                  @if (currentPage < details.totalPages - 4) {
+                    <li class="page-item disabled">
+                      <span class="page-link">...</span>
+                    </li>
+                  }
+                  <li class="page-item">
+                    <a class="page-link text-success" (click)="gotoPage(details.totalPages - 1)">
+                      {{ details.totalPages }}
+                    </a>
+                  </li>
+                }
+
+                <!-- Bouton Suivant -->
+                @if (currentPage < details.totalPages - 1) {
+                  <li class="page-item">
+                    <a class="page-link text-success" (click)="gotoPage(currentPage + 1)">
+                      Suivant <i class="bi bi-chevron-right"></i>
+                    </a>
+                  </li>
+                } @else {
+                  <li class="page-item disabled">
+            <span class="page-link text-muted">
+              Suivant <i class="bi bi-chevron-right"></i>
+            </span>
+                  </li>
+                }
+
+              </ul>
+            </nav>
+          </div>
+        }
+
+      </div>
+    </div>
+  } @else {
+    @if (errorMessage) {
+      <div class="alert alert-danger d-flex align-items-center" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>
+          <h5 class="alert-heading mb-1">Erreur de chargement</h5>
+          {{ errorMessage }}
+        </div>
+      </div>
+    } @else {
+      <div class="text-center py-5">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+        <p class="text-muted mt-3">Chargement des opérations...</p>
+      </div>
+    }
+  }
+</div>

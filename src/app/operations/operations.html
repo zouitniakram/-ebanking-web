@@ -1,0 +1,33 @@
+<div class="container my-4">
+
+  <!-- En-tête de la page -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
+      <div class="bg-success bg-opacity-10 rounded-circle p-3 me-3">
+        <i class="bi bi-arrow-left-right text-success fs-2"></i>
+      </div>
+      <div>
+        <h1 class="h2 fw-bold text-success mb-1">Liste des Opérations</h1>
+        <p class="text-muted mb-0">Compte #{{ accountId }}</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-success d-flex align-items-center"
+      data-bs-toggle="modal"
+      data-bs-target="#newOperationModal"
+    >
+      <i class="bi bi-plus-circle me-2"></i>Nouvelle Opération
+    </button>
+  </div>
+
+
+
+  <!-- Composant des opérations -->
+  <app-table-operations [accountId]="accountId"></app-table-operations>
+
+  <!-- Modal pour nouvelle opération -->
+  <app-new-operation [accountId]="accountId"></app-new-operation>
+
+</div>

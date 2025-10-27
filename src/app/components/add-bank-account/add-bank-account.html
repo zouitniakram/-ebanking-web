@@ -1,0 +1,173 @@
+<div
+  class="modal fade"
+  id="addAccountModal"
+  tabindex="-1"
+  aria-labelledby="addAccountModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+
+      <!-- Header -->
+      <div class="modal-header bg-success bg-opacity-10 border-0">
+        <div class="d-flex align-items-center">
+          <div class="bg-success rounded-circle p-2 me-3">
+            <i class="bi bi-plus-circle text-white fs-5"></i>
+          </div>
+          <div>
+            <h5 class="modal-title text-success fw-bold mb-0">Nouveau Compte Bancaire</h5>
+            <small class="text-muted">ID Client: {{customerId}}</small>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <form [formGroup]="addAccountFormGroup" method="post">
+
+          <!-- Type du compte -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-success mb-3">
+              <i class="bi bi-wallet2 me-2"></i>Type de Compte
+            </h6>
+            <div class="row">
+              <div class="col-12">
+                <select id="type" class="form-select form-select-lg" formControlName="accountType">
+                  <option value="CURRENT">Compte Courant</option>
+                  <option value="SAVING">Compte Épargne</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Solde initial -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-success mb-3">
+              <i class="bi bi-cash-coin me-2"></i>Solde Initial
+            </h6>
+            <div class="row">
+              <div class="col-12">
+                <div class="input-group input-group-lg">
+                  <span class="input-group-text bg-light">DH</span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="balance"
+                    id="balance"
+                    placeholder="Montant initial"
+                    step="0.01"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Valeur spécifique selon le type -->
+          @if (addAccountFormGroup.value.accountType === 'CURRENT') {
+            <div class="mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-arrow-down-up me-2"></i>Découvert Autorisé
+              </h6>
+              <div class="row">
+                <div class="col-12">
+                  <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-light">DH</span>
+                    <input
+                      type="number"
+                      class="form-control"
+                      formControlName="overdraft"
+                      id="overdraft"
+                      placeholder="Limite de découvert"
+                      step="0.01"
+                    />
+                  </div>
+                  <small class="text-muted mt-1">Montant maximum autorisé pour le découvert</small>
+                </div>
+              </div>
+            </div>
+          }
+
+          @else if (addAccountFormGroup.value.accountType === 'SAVING') {
+            <div class="mb-4">
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-graph-up-arrow me-2"></i>Taux d'Intérêt
+              </h6>
+              <div class="row">
+                <div class="col-12">
+                  <div class="input-group input-group-lg">
+                    <input
+                      type="number"
+                      class="form-control"
+                      formControlName="interestRate"
+                      id="interestRate"
+                      placeholder="Taux d'intérêt annuel"
+                      step="0.01"
+                    />
+                    <span class="input-group-text bg-light">%</span>
+                  </div>
+                  <small class="text-muted mt-1">Taux d'intérêt annuel appliqué au compte</small>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Informations supplémentaires -->
+          <div class="bg-light rounded-3 p-3 mt-4">
+            <h6 class="fw-bold text-success mb-2">
+              <i class="bi bi-info-circle me-2"></i>Informations
+            </h6>
+            <div class="row g-2">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">RIB généré automatiquement</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Statut initial: CREATED</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Date de création: Aujourd'hui</small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-check-circle text-success me-2"></i>
+                  <small class="text-muted">Agence par défaut</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer border-0">
+        <button
+          type="button"
+          class="btn btn-outline-secondary d-flex align-items-center"
+          data-bs-dismiss="modal"
+        >
+          <i class="bi bi-x-circle me-2"></i>Annuler
+        </button>
+        <button
+          type="button"
+          class="btn btn-success d-flex align-items-center"
+          (click)="handleSave()"
+        >
+          <i class="bi bi-check-circle me-2"></i>Créer le Compte
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
